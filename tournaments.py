@@ -190,6 +190,7 @@ class TournamentCreateHandler(BaseAPIHandler):
                 (T.user == self.current_user['id']) &
                 (T.tournament_set == 'default') &
                 (T.id.one_of(request.get('templates'))))
+        templates.sort(key=lambda t: t.get('index', 0))
         processed_templates = []
         errors: Dict[str, List[str]] = {}
         for _t in templates:
