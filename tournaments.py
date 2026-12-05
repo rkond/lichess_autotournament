@@ -162,8 +162,8 @@ class TournamentCreateHandler(BaseAPIHandler):
         start_date_data = convert_start_date(template['startDate'])
         tz = ZoneInfo(cast(str, start_date_data['timezone']))
         wall_time = datetime.strptime(cast(str, start_date_data['wall_time']), "%H:%M")
-        monday_in_tz = get_this_monday(datetime.fromtimestamp(week, tz))
-        tournament_day = monday_in_tz + timedelta(days=cast(int, start_date_data['weekday']))
+        monday_utc = datetime.fromtimestamp(week, timezone.utc).date()
+        tournament_day = monday_utc + timedelta(days=cast(int, start_date_data['weekday']))
 
         return datetime(
             year=tournament_day.year,
@@ -171,7 +171,7 @@ class TournamentCreateHandler(BaseAPIHandler):
             day=tournament_day.day,
             hour=wall_time.hour,
             minute=wall_time.minute,
-            tzinfo=tz).replace(tzinfo=tz)
+            tzinfo=tz)
 
     @tornado.web.authenticated  # type: ignore[misc]
     async def post(self) -> None:

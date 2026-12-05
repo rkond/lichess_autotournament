@@ -866,7 +866,7 @@ function TournamentCreation(props) {
   const pastTemplates = props.templates.reduce((a, t, index) => {
     const now = moment().tz('Etc/UCT');
     const wallTime = moment(t.startDate.wall_time, 'HH:mm');
-    const tournamentStart = moment.tz(week, t.startDate.timezone).add(t.startDate.weekday, 'days').hour(wallTime.hour()).minute(wallTime.minute()).tz('Etc/UCT');
+    const tournamentStart = moment.utc(week).add(t.startDate.weekday, 'days').tz(t.startDate.timezone).hour(wallTime.hour()).minute(wallTime.minute()).tz('Etc/UCT');
     if (tournamentStart.isBefore(now))
       a.add(t.id);
     return a;
